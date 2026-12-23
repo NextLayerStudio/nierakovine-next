@@ -2,11 +2,18 @@ import type { NextConfig } from 'next'
 import { POVODNE, POVODNY_WEB } from './lib/povodny'
 import presmerovania from './presmerovania.json'
 
+// Rovnaké ukladanie v prehliadači ako na pôvodnom webe; skripty len s verziou v adrese (?v=…).
+const rok = [{ key: 'Cache-Control', value: 'public, max-age=31536000' }]
+
 export default {
   outputFileTracingIncludes: { '/**': ['./obsah/**/*'] },
   poweredByHeader: false,
   experimental: { globalNotFound: true },
-  headers: async () => [{ source: '/povodny/:p*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }],
+  headers: async () => [
+    { source: '/povodny/:p*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+    { source: '/:priecinok(fonts|design|images|skin|gt|hpv|vianoce)/:p*', headers: rok },
+    { source: '/js/:p*', has: [{ type: 'query', key: 'v' }], headers: rok },
+  ],
   redirects: async () => Object.entries(presmerovania).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
   rewrites: async () => ({
     beforeFiles: [{ source: '/povodny/:p*', destination: `${POVODNY_WEB}/:p*` }],
