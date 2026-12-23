@@ -1,0 +1,422 @@
+@use 'vars' as theme;
+@use 'breakpoints' as bp;
+
+@mixin Default($containerWidth,
+  $font01,
+  $color01,$color02,$color03,
+  $tableBGcolor01,$tableBGcolor02,
+  $selectionColor,$selectionColorBG){
+  *{
+    box-sizing:border-box;
+  }
+  ::selection {
+    color: $selectionColor;
+    background: $selectionColorBG;
+  }
+  html, section{
+    margin:0;
+    padding:0;
+  }
+  body{
+    margin:0 auto;
+    padding:0;
+  }
+  .bodyClass{
+    font-family: $font01 !important;
+    margin:0 auto !important;
+    padding:0;
+    border-style:solid;
+    border-width:0;
+    font-size: 1em !important;
+    line-height: 1.3em !important;
+    background-color: transparent !important;
+    color: $color01 !important;
+  }
+  a{
+    &:hover{
+      text-decoration: none;
+    }
+  }
+
+  .container{
+    margin:0 auto;
+    padding:0;
+    max-width: $containerWidth;
+  }
+  .container::after{
+    content:"";
+    clear: both;
+    display:block;
+  }
+  .grid11{
+    width:100%;
+    display: grid;
+    grid-gap: 10px;
+    grid-column-gap: 20px;
+    grid-row-gap: 10px;
+    grid-template:
+            "a b";
+    grid-template-columns: 1fr 1fr;
+    justify-items: left;
+    align-items: stretch;
+    >div:nth-child(1) {
+      grid-area: a;
+    }
+    >div:nth-child(2) {
+      grid-area: b;
+    }
+    >div{
+      width: 100%;
+    }
+  }
+
+  .close{
+    border:0;
+    background:transparent;
+    @include bp.media(sm) {
+      display: none;
+    }
+  }
+  .cb{
+    clear: both;
+  }
+  .tac{
+    text-align: center!important;
+  }
+  .tar{
+    text-align: right!important;
+  }
+  .tal{
+    text-align: left!important;
+  }
+  .taj{
+    text-align: justify!important;
+  }
+  hr.delimiter{
+    clear:both;
+    margin: 1em 0;
+    border: 0;
+    height: 1px;
+    background-image: -webkit-linear-gradient(to left, rgba(0, 0, 0, 0), theme.$line-fade, theme.$line-fade, theme.$line-fade, theme.$line-fade, rgba(0, 0, 0, 0));
+  }
+  .button{
+    &.green{
+      color: $color02;
+      border:1px $color02 solid;
+    }
+    &.white{
+      color: $color03;
+      border:1px $color03 solid;
+    }
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 700;
+    line-height:1.3em;
+    padding:0.5em 1em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 150ms ease-in-out;
+    &.small{
+      font-size: 0.9em;
+      font-weight: 500;
+      line-height:1.5em;
+      padding:0.3em 1em;
+    }
+    position: relative;
+    * {
+      transition: opacity 0.3s ease-in;
+    }
+    .loader {
+      position: absolute;
+      fill: transparent;
+      top: calc(50% - 0.75rem);
+      left: calc(50% - 0.75rem);
+      width: 1.5rem;
+      height: 1.5rem;
+      animation: rotating 1.5s linear infinite;
+      display: none;
+      opacity: 0;
+    }
+    &.loading {
+      span {
+        color: transparent;
+        opacity: 0;
+      }
+      .loader {
+        fill: transparent;
+        display: block;
+        opacity: 1;
+      }
+    }
+  }
+  #topArea{
+    svg{
+      fill:theme.$white;
+    }
+    .container{
+      width:100%;
+      margin: 0 auto;
+      padding:0.5em 0;
+      text-align: left;
+    }
+    .gridMenuArea {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .col2 {
+      display: flex;
+      align-items: center;
+      gap: 0.75em;
+      flex-wrap: wrap;
+      font-size: 0.8em;
+      > span {
+        opacity: 0.7;
+      }
+      fieldset {
+        border: none;
+        margin: 0;
+        padding: 0;
+        legend {
+          display: none;
+        }
+        ul {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          gap: 0.5em;
+        }
+        li {
+          margin: 0;
+          padding: 0;
+        }
+        a {
+          opacity: 0.8;
+          text-decoration: none;
+          &:hover {
+            opacity: 1;
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  footer{
+    clear:both;
+    color:theme.$text-strong-alt;
+    font-size:0.9em;
+    line-height: 1.4em;
+    #footer1{
+      color: white;
+      .container{
+        text-align: center;
+      }
+      a{
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        &:hover{
+          text-decoration: underline;
+          color: white;
+        }
+      }
+      &:after{
+        content:"";
+        clear: both;
+        display:block;
+      }
+    }
+    #footer2{
+      background:theme.$surface-muted-alt;
+      margin:0;
+      padding:10px 10px;
+      text-align:center;
+      font-size: 0.85em;
+    }
+  }
+  form{
+    input[type="text"],input[type="email"],input[type="tel"],input[type="password"],select,textarea{
+      padding:5px;
+      width: 100%;
+    }
+  }
+  .colHalf{
+    width: 49%;
+    display: inline-block;
+    float: left;
+    border:1px theme.$neutral-250 solid;
+    border-radius: 20px;
+    padding:30px;
+    button{
+      content:'';
+      clear: both;
+      display:block;
+    }
+    table{
+      margin:0 20px 20px;
+      padding:0 20px;
+      border-radius: 5px;
+      float:left;
+      th{
+        font-weight: normal;
+        vertical-align: top;
+      }
+      td{
+        input[type="text"],input[type="email"],input[type="tel"], textarea{
+          width:100%;
+        }
+        em{
+          font-size: 0.7em;
+        }
+      }
+    }
+  }
+  .tableZoznam{
+    width: 100%;
+    tr:nth-child(even) {
+      background: $tableBGcolor01;
+    }
+    tr:nth-child(odd) {
+      background: $tableBGcolor02;
+    }
+    tr{
+      td{
+        font-size: 0.9em;
+        padding:4px 10px;
+      }
+    }
+  }
+  dl.inputRow{
+    margin-block-start: 5px;
+    margin-block-end: 0;
+    position: relative;
+    margin-inline-start: 0;
+    dd{
+      margin-inline-start: 0;
+    }
+    input,textarea,select {
+      padding:5px;
+      padding-top: 18px;
+      font-size: 16px;
+
+      &:focus ~ label,
+      &:not(:focus):valid ~ label {
+        top: 0px;
+        font-size: 11px;
+        opacity: 1;
+        color: $color01;
+        font-weight: bold;
+      }
+      &:not(:focus):invalid:empty {
+        color: $color01;
+      }
+    }
+    input,textarea{
+      width: 100%;
+    }
+    label {
+      position: absolute;
+      pointer-events: none;
+      left: 8px;
+      top: 18px;
+      transition: 0.2s ease all;
+    }
+  }
+  @include bp.media(sm) {
+    .responsive:not(iframe){
+      width:100%;
+      height:auto;
+    }
+    .noMobile{
+      display: none;
+    }
+  }
+  @include bp.media-up(sm) {
+    .noDesktop{
+      display: none;
+    }
+  }
+
+  @-webkit-keyframes rotating {
+    0% {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes rotating {
+    0% {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .govuk-skip-link {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    -webkit-clip-path: inset(50%) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    font-family: Source Sans Pro, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 0.875rem;
+    line-height: 1.14286;
+    display: block;
+    padding: 10px 15px;
+  }
+  .govuk-skip-link:active,
+  .govuk-skip-link:focus {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: inherit !important;
+    overflow: visible !important;
+    clip: auto !important;
+    -webkit-clip-path: none !important;
+    clip-path: none !important;
+    white-space: inherit !important;
+  }
+
+  .govuk-skip-link:link,
+  .govuk-skip-link:visited {
+    color: theme.$text-dark;
+  }
+
+  .govuk-skip-link:hover {
+    color: theme.$text-dark-overlay;
+  }
+  .govuk-skip-link:active,
+  .govuk-skip-link:focus {
+    color: theme.$text-dark;
+  }
+
+  @media (min-width: 40.0625em) {
+    .govuk-skip-link {
+      font-size: 16px;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+  }
+  @supports (padding: max(calc(0px))) {
+    .govuk-skip-link {
+      padding-right: max(15px, calc(15px + env(safe-area-inset-right)));
+      padding-left: max(15px, calc(15px + env(safe-area-inset-left)));
+    }
+  }
+  .govuk-skip-link:focus {
+    outline: 3px solid $selectionColor;
+    background-color: $selectionColorBG;
+  }
+
+}
+

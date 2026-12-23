@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prihlásenie – HPV akadémia LF UK (plátno)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Helvetica Now Display"; src: url("/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"); font-weight: 400; }
+:root { --purple: #6f2380; --deep: #3e1748; --pink: #ca6aa3; --teal: #44b2a3; --mint: #b4e0da; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: radial-gradient(90rem 60rem at 85% -10%, rgba(68,178,163,.35), transparent 60%), radial-gradient(70rem 50rem at -10% 110%, rgba(202,106,163,.35), transparent 60%), var(--deep);
+  color: #fff; font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif; overflow: hidden; cursor: pointer; }
+.nazov { position: absolute; top: 3vh; left: 4vw; font-size: clamp(1rem, 1.6vw, 1.6rem); color: rgba(255,255,255,.75); }
+.nazov b { color: #fff; }
+.scena { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 4vh 5vw; }
+.grid { display: grid; grid-template-columns: auto auto; gap: 6vw; align-items: center; }
+.hand { font-family: Caveat, cursive; font-weight: 700; color: var(--mint); font-size: clamp(1.6rem, 3vw, 3rem); display: block; transform: rotate(-2deg); margin-bottom: 1.5vh; }
+h1 { font-family: "Inter Tight", Helvetica, Arial, sans-serif; font-weight: 900; letter-spacing: -0.02em; margin: 0; font-size: clamp(3rem, 7vw, 7.5rem); line-height: .95; }
+p { font-size: clamp(1rem, 1.9vw, 1.9rem); color: rgba(255,255,255,.88); max-width: 28ch; line-height: 1.35; }
+.url { font-family: "Inter Tight", sans-serif; font-weight: 800; color: var(--pink); font-size: clamp(1rem, 1.8vw, 1.8rem); }
+.qr { background: #fff; padding: 1.4vw; border-radius: 1.2vw; width: min(62vh, 38vw); box-shadow: 1.2vw 1.2vw 0 var(--teal); transform: rotate(2deg); }
+.qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.tip { position: fixed; right: 1.5vw; bottom: 1.5vh; font: 700 .85rem "Inter Tight", sans-serif; opacity: .35; }
+:fullscreen .tip { display: none; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .qr { width: 80vw; } body { overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="nazov"><b>HPV akadémia</b><br>Lekárska fakulta UK · 1. 12. 2026</div>
+<section class="scena">
+  <div class="grid">
+    <div>
+      <span class="hand">vytiahnite mobily</span>
+      <h1>Prihlás sa<br>na akadémiu</h1>
+      <p>Naskenuj QR kód a vyplň krátky formulár. Lístok ti príde do e-mailu a cez neho hráš aj kvíz o&nbsp;ceny.</p>
+      <div class="url">nierakovine.sk/hpvakademia</div>
+    </div>
+    <div class="qr"><img src="qr-prihlasenie-bratislava-lf-uk.png" alt="QR kód na prihlásenie"></div>
+  </div>
+</section>
+<div class="tip">Klikni kdekoľvek = celá obrazovka</div>
+<script>
+document.addEventListener('click', function () {
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  else if (document.exitFullscreen) document.exitFullscreen();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+@use 'sass:map';
+
+// Zlomové body projektu. Hodnota je vždy PRVÁ šírka, na ktorej pravidlo `media()`
+// už neplatí — mixin používa `max-width: $value - 1px`.
+//
+// `mobile` (601px) a `tablet` (901px) boli zrušené 16. 8. 2026. Vypadávali z tejto
+// škály, brali hodnoty z vars.scss (`$mobileWidth` / `$tabletWidth`) a jeden profil
+// ich vôbec nemal, takže sa breakpoints.scss naprieč profilmi rozchádzal.
+// Nahradené: mobile → sm, tablet → md.
+$breakpoints: (
+        xs:  480px,
+        sm:  768px,
+        md:  1024px,
+        lg:  1280px,
+        xl:  1440px,
+        xxl: 1920px
+);
+
+@mixin media($key) {
+  $value: map.get($breakpoints, $key);
+
+  @media (max-width: $value - 1px) {
+    @content;
+  }
+}
+
+@mixin media-up($key) {
+  $value: map.get($breakpoints, $key);
+
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+@mixin media-between($min-key, $max-key) {
+  $min-value: map.get($breakpoints, $min-key);
+  $max-value: map.get($breakpoints, $max-key);
+
+  @media (min-width: $min-value) and (max-width: $max-value - 1px) {
+    @content;
+  }
+}

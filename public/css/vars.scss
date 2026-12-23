@@ -1,0 +1,190 @@
+@use 'sass:list';
+@use 'sass:map';
+
+$fonts: (
+    body: (
+        family: 'Roboto Condensed',
+        stack: ('Roboto Condensed', sans-serif),
+        faces: (
+            (
+                source: '/fonts/RobotoCondensed-Light.woff2',
+                weight: 300,
+                style: normal,
+                preload: true
+            ),
+            (
+                source: '/fonts/RobotoCondensed-Regular.woff2',
+                weight: 400,
+                style: normal,
+                preload: true
+            ),
+            (
+                source: '/fonts/RobotoCondensed-Medium.woff2',
+                weight: 500,
+                style: normal,
+                preload: true
+            ),
+            (
+                source: '/fonts/RobotoCondensed-Bold.woff2',
+                weight: 700,
+                style: normal,
+                preload: false
+            )
+        )
+    ),
+    heading: (
+        family: 'Roboto Condensed',
+        stack: ('Roboto Condensed', sans-serif),
+        faces: (
+            (
+                source: '/fonts/RobotoCondensed-Bold.woff2',
+                weight: 700,
+                style: normal,
+                preload: false
+            ),
+        )
+    )
+) !default;
+
+@function font-config($role) {
+    @return map.get($fonts, $role);
+}
+
+@function font-family($role) {
+    @return map.get(font-config($role), family);
+}
+
+@function font-stack($role) {
+    @return map.get(font-config($role), stack);
+}
+
+@function font-faces($role) {
+    @return map.get(font-config($role), faces);
+}
+
+@function font-face-config($role, $index: 1) {
+    $faces: font-faces($role);
+    @return if($faces != null and list.length($faces) >= $index, list.nth($faces, $index), null);
+}
+
+@function font-face-prop($role, $prop, $index: 1, $fallback: null) {
+    $face: font-face-config($role, $index);
+    @return if($face != null and map.has-key($face, $prop), map.get($face, $prop), $fallback);
+}
+
+$font01-config: font-config(body);
+$font03-config: font-config(heading);
+
+$font01-family: map.get($font01-config, family) !default;
+$font01: font-stack(body) !default;
+$font01-file-regular: font-face-prop(body, source, 1) !default;
+$font01-file-medium: font-face-prop(body, source, 2, $font01-file-regular) !default;
+$font01-file-bold: font-face-prop(body, source, 3, $font01-file-medium) !default;
+$font01-weight-regular: font-face-prop(body, weight, 1, 400) !default;
+$font01-weight-medium: font-face-prop(body, weight, 2, $font01-weight-regular) !default;
+$font01-weight-bold: font-face-prop(body, weight, 3, $font01-weight-medium) !default;
+
+$font02: 'Roboto Condensed' !default;
+
+$font03-family: map.get($font03-config, family) !default;
+$font03: font-stack(heading) !default;
+$font03-file-regular: font-face-prop(heading, source, 1, $font01-file-regular) !default;
+$font03-weight-regular: font-face-prop(heading, weight, 1, 400) !default;
+
+$containerWidth: 1440px !default;
+$normalPageWidth: 1220px !default;
+$smallPageWidth: 900px !default;
+
+$color01: #171717 !default;
+$color02: #f0f0f0 !default;
+$color03: #000000 !default;
+$color04: #171717 !default;
+$color05: #505050 !default;
+$color06: #555555 !default;
+$color07: #b1b1b1 !default;
+$color08: #c8c8c8 !default;
+$color09: #dadada !default;
+$color10: #e6e6e6 !default;
+$color11: #ffffff !default;
+$color12: #175bc9 !default;
+$color13: #00c385 !default;
+
+$colorSelection: rgb(97, 97, 232) !default;
+$colorSelectionBG: yellow !default;
+
+$colorSuccess: green !default;
+$colorError: red !default;
+$colorWarning: orange !default;
+
+$tableRowColor01: #f0f0f0 !default;
+$tableRowColor02: #aaa !default;
+
+$paddingTop01: 9.5em !default;
+$paddingTop02: 9.5em !default;
+
+$progress-height: 3px !default;
+$progress-bg: #f0f0f0 !default;
+$progress-color: #3498db !default;
+$dialog-max-width: 1200px !default;
+$dialog-shadow: #555 1px 1px 10px !default;
+$transition-time: 0.3s !default;
+
+$white: $color11 !default;
+$black: $color03 !default;
+$neutral-900: $color04 !default;
+$neutral-800: #373737 !default;
+$neutral-700: #575050 !default;
+$neutral-650: #5e5e5e !default;
+$neutral-600: #909090 !default;
+$neutral-500: $color07 !default;
+$neutral-450: #868686 !default;
+$neutral-400: #c7c7c7 !default;
+$neutral-350: #d5d5d5 !default;
+$neutral-300: #d9d9d9 !default;
+$neutral-250: #e0e0e0 !default;
+$neutral-200: $color10 !default;
+$neutral-150: #edeeee !default;
+$neutral-100: #f0f0f0 !default;
+$neutral-050: #fafafa !default;
+$neutral-025: #fefefe !default;
+$neutral-soft: #f5f5f5 !default;
+
+$text-muted: $neutral-700 !default;
+$text-subtle: $neutral-600 !default;
+$text-soft: #8f8f8f !default;
+$text-soft-alt: #7f7f7f !default;
+$text-strong: $neutral-900 !default;
+$text-strong-alt: #3a3a3a !default;
+$text-dark: #0b0c0c !default;
+$text-dark-overlay: rgba(11, 12, 12, 0.99) !default;
+
+$surface-primary: $white !default;
+$surface-subtle: $neutral-050 !default;
+$surface-muted: $neutral-100 !default;
+$surface-muted-alt: $neutral-150 !default;
+$surface-panel: $neutral-800 !default;
+$surface-success: #eff8e9 !default;
+$surface-overlay: rgba(0, 0, 0, 0.4) !default;
+$surface-overlay-strong: rgba(0, 0, 0, 0.5) !default;
+
+$border-default: $neutral-200 !default;
+$border-strong: $neutral-500 !default;
+$border-muted: $neutral-350 !default;
+$border-subtle: $neutral-300 !default;
+$border-overlay: rgba(0, 0, 0, 0.12) !default;
+$border-overlay-strong: rgba(0, 0, 0, 0.2) !default;
+$border-dark: #666 !default;
+
+$brand-primary: $color01 !default;
+$brand-primary-dark: #9b1919 !default;
+$brand-primary-alt: #951f1f !default;
+$brand-primary-soft: $color02 !default;
+
+$success-700: #086600 !default;
+$success-500: #28a745 !default;
+
+$shadow-soft: rgba(0, 0, 0, 0.05) !default;
+$shadow-card: rgba(0, 0, 0, 0.06) !default;
+$shadow-float: rgba(0, 0, 0, 0.1) !default;
+$shadow-toast: rgba(0, 0, 0, 0.18) !default;
+$line-fade: rgba(0, 0, 0, 0.2) !default;

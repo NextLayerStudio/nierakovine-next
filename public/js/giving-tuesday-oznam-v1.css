@@ -1,0 +1,51 @@
+/* GivingTuesday oznam nad titulkou — všetko pod #gt-oznam (okrem zámku scrollu na html). */
+#gt-oznam { --gt-ease: cubic-bezier(0.23, 1, 0.32, 1); position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; }
+#gt-oznam[hidden] { display: none; }
+#gt-oznam .gt-oznam-pozadie { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(111, 35, 128, 0.30) 0%, rgba(111, 35, 128, 0.14) 60%, rgba(252, 235, 244, 0.10) 100%); -webkit-backdrop-filter: blur(1.5px) saturate(0.9); backdrop-filter: blur(1.5px) saturate(0.9); opacity: 0; transition: opacity 320ms ease; }
+#gt-oznam .gt-oznam-papier {
+    position: relative; width: min(1180px, calc(100vw - 48px)); height: calc(100vh - 8vh); height: calc(100dvh - 8vh);
+    opacity: 0; transform: translateY(18px) scale(0.965) rotate(-0.6deg);
+    transition: opacity 260ms ease, transform 520ms var(--gt-ease);
+}
+/* druhý „papier“ za oznamom – papier na papieri */
+#gt-oznam .gt-oznam-papier::before {
+    content: ""; position: absolute; inset: 12px -12px -12px 12px; border-radius: 3px;
+    background: #fbe3ef; transform: rotate(2.2deg); box-shadow: 0 18px 40px -22px rgba(82, 24, 98, 0.45);
+}
+#gt-oznam iframe { position: relative; display: block; width: 100%; height: 100%; border: 12px solid #fffaf4; border-radius: 3px; background: #fffaf4; box-sizing: border-box;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 2px 4px rgba(82, 24, 98, 0.08), 0 28px 60px -24px rgba(82, 24, 98, 0.5); }
+/* lepiace pásky v rohoch – leták prilepený na stránku */
+#gt-oznam .gt-paska { position: absolute; z-index: 1; width: 120px; height: 30px; background: rgba(255, 178, 122, 0.78); box-shadow: 0 1px 2px rgba(82, 24, 98, 0.12); pointer-events: none; }
+#gt-oznam .gt-paska-l { top: -12px; left: 40px; transform: rotate(-6deg); }
+#gt-oznam .gt-paska-p { top: -10px; right: 70px; transform: rotate(5deg); background: rgba(202, 106, 163, 0.55); }
+#gt-oznam .gt-oznam-krizik {
+    position: absolute; z-index: 2; top: -16px; right: -16px; width: 48px; height: 48px; border-radius: 50%;
+    border: 0; cursor: pointer; background: #fff; color: #6f2380; box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.4);
+    display: flex; align-items: center; justify-content: center; transition: transform 160ms var(--gt-ease), background-color 160ms ease;
+}
+/* štýly starého webu (padding tlačidiel, fill svg) sem nesmú zasiahnuť */
+#gt-oznam .gt-oznam-krizik { padding: 0; margin: 0; line-height: 1; font-size: 0; min-width: 0; }
+#gt-oznam .gt-oznam-krizik svg { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
+#gt-oznam .gt-oznam-krizik path { fill: none; }
+#gt-oznam .gt-oznam-krizik:focus-visible { outline: 3px solid #ffb27a; outline-offset: 3px; }
+#gt-oznam .gt-oznam-krizik:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+    #gt-oznam .gt-oznam-krizik:hover { background: #fcebf4; transform: rotate(90deg); }
+}
+#gt-oznam.is-otvorene .gt-oznam-pozadie { opacity: 1; }
+#gt-oznam.is-otvorene .gt-oznam-papier { opacity: 1; transform: rotate(-0.8deg); }
+/* zatváranie: rýchlejšie, rovnakou cestou späť */
+#gt-oznam.is-zatvara .gt-oznam-pozadie { opacity: 0; transition-duration: 220ms; }
+#gt-oznam.is-zatvara .gt-oznam-papier { opacity: 0; transform: translateY(14px) scale(0.97); transition-duration: 200ms, 220ms; }
+@media (max-width: 700px) {
+    #gt-oznam .gt-oznam-papier { width: calc(100vw - 20px); height: calc(100vh - 20px); height: calc(100dvh - 20px); }
+    #gt-oznam .gt-oznam-papier::before { inset: 6px -5px -6px 5px; }
+    #gt-oznam iframe { border-width: 8px; }
+    #gt-oznam .gt-paska { width: 84px; height: 24px; }
+    #gt-oznam .gt-paska-p { right: 64px; }
+    #gt-oznam .gt-oznam-krizik { top: 8px; right: 8px; width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #gt-oznam .gt-oznam-papier { transform: none !important; }
+}
+html.gt-oznam-otvorene, html.gt-oznam-otvorene body { overflow: hidden; }

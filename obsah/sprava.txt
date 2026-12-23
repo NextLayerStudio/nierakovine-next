@@ -1,0 +1,31 @@
+2026-12-23T10:06:38.624Z https://nierakovine.sk
+stránok 2241, článkov 329, otázok 1277
+
+chyby:
+404 /najdigastroenterologa
+404 /homeapp
+
+presmerovania:
+/neuro-endokrinne-tumory/domaci-onko-asistenti → /neuro-endokrinne-tumory/vyhody-domaceho-podavania-liecby
+/rakovina-prsnika/skriningove-mamograficke-pracoviska → /stuzka/prevencia/mamograficke-pracoviska
+/clanok/2025-07-01-nove-pravidla-v-prevencii-viac-cielenych-rieseni → /a/2025-07-01-nove-pravidla-v-prevencii-viac-cielenych-rieseni-33
+/rakovina-krcka-maternice/odbornici-o-hpv → /rakovina-krcka-maternice
+/clanok/2023-06-15-vypocitajte-si-bezpecne-minuty-na-slnku-podla-vasho-fototypu-koze → /a/2023-06-15-vypocitajte-si-bezpecne-minuty-na-slnku-podla-vasho-fototypu-koze-118
+/clanok/2023-03-12-mudr-julia-hederlingova-phd → /a/2023-03-12-mudr-julia-hederlingova-phd-123
+/clanok/onkoasistenti-podaju-liecbu-pacientom-s-net-doma → /a/onkoasistenti-podaju-liecbu-pacientom-s-net-doma-223
+/clanok/2023-03-02-zapojte-sa-do-marcovej-krokovej-vyzvy-a-vykrocte-spolu-s-nami-za-zdravim → /a/2023-03-02-zapojte-sa-do-marcovej-krokovej-vyzvy-a-vykrocte-spolu-s-nami-za-zdravim-126
+/clanok/2023-02-spustame-kampan-nie-rakovine-prsnika-o-rovnocennom-pristupe-k-liecbe → /a/2023-02-spustame-kampan-nie-rakovine-prsnika-o-rovnocennom-pristupe-k-liecbe-130
+/clanok/2022-06-stredoskolaci-absolvuju-vyucbu-o-prevencii-onkologickych-ochoreni → /a/2022-06-stredoskolaci-absolvuju-vyucbu-o-prevencii-onkologickych-ochoreni-152
+/clanok/2022-05-nie-rakovine-tour-2022 → /a/2022-05-nie-rakovine-tour-2022-155
+/pridatambulanciu → /mapapomoci/pridat-ambulanciu
+/livestream → /tv-doktor
+/clanok/odstartovali-sme-nie-rakovine-tour-tlacova-sprava → /a/odstartovali-sme-nie-rakovine-tour-tlacova-sprava-189
+/clanok/odbornici-varuju-pred-virusom-ohrozujucim-tinedzerov-pomoze-ockovanie → /a/odbornici-varuju-pred-virusom-ohrozujucim-tinedzerov-pomoze-ockovanie-187
+/podporme → https://nierakovine.darujme.sk/podporte-nas-7cf50-e6b5a/
+/clanok/2026-11-27-nikdy-nefajcil-napriek-tomu-celi-rakovine-pluc → /a/2026-11-27-nikdy-nefajcil-napriek-tomu-celi-rakovine-pluc-344
+/clanok/2022-04-18-18-april-je-europsky-den-prav-pacientov → /a/2022-04-18-18-april-je-europsky-den-prav-pacientov-83
+/clanok/2026-11-27-november-mesiac-povedomia-o-rakovine-pluc → /a/2026-11-27-november-mesiac-povedomia-o-rakovine-pluc-343
+/givingtuesday/pokracovat → /
+
+odchýlky spoločných častí:
+
