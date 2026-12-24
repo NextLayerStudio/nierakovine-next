@@ -19,7 +19,11 @@ export default {
   redirects: async () => Object.entries(presmerovania).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
   rewrites: async () => ({
     beforeFiles: [{ source: '/povodny/:p*', destination: `${POVODNY_WEB}/:p*` }],
-    afterFiles: POVODNE.map((z) => ({ source: `${z}/:p*`, destination: `${POVODNY_WEB}${z}/:p*` })),
+    // Samotná adresa zvlášť: z /login/:p* by Vercel spravil /login/ a pôvodný web by presmerovaním zacyklil.
+    afterFiles: POVODNE.flatMap((z) => [
+      { source: z, destination: POVODNY_WEB + z },
+      { source: `${z}/:p+`, destination: `${POVODNY_WEB}${z}/:p+` },
+    ]),
     fallback: [],
   }),
 } satisfies NextConfig
