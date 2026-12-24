@@ -4,7 +4,7 @@ import { Paticka } from './Paticka'
 import { Skripty } from './Skripty'
 
 // Google Tag Manager len v ostrej prevádzke, aby localhost a náhľady nekazili štatistiky.
-const MERANIE = process.env.VERCEL_ENV === 'production'
+const MERANIE = process.env.VERCEL_ENV === 'production' && /(^|\.)nierakovine\.sk$/.test(process.env.VERCEL_PROJECT_PRODUCTION_URL || '')
 
 /** Celá stránka v poradí pôvodného webu. Meta značky, titulok a štýly presunie React do <head>. */
 export function Web({ s }: { s: Stranka }) {

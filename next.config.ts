@@ -11,6 +11,8 @@ export default {
   experimental: { globalNotFound: true },
   headers: async () => [
     { source: '/povodny/:p*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+    // Kým web beží na skúšobnej adrese (*.vercel.app), nesmie sa dostať do vyhľadávačov ako kópia nierakovine.sk.
+    { source: '/:p*', missing: [{ type: 'host', value: '(www\\.)?nierakovine\\.sk' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     { source: '/:priecinok(fonts|design|images|skin|gt|hpv|vianoce)/:p*', headers: rok },
     { source: '/js/:p*', has: [{ type: 'query', key: 'v' }], headers: rok },
   ],

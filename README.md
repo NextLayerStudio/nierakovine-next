@@ -32,4 +32,5 @@ Lokálne musí bežať aj pôvodný web na http://127.0.0.1:8090 (`../nierakovin
 
 - `POVODNY_WEB` netreba nastavovať, kým doména nierakovine.sk ukazuje na pôvodný server.
 - Pred presunom domény na Vercel musí pôvodný server dostať vlastnú adresu a tá musí byť v `POVODNY_WEB`, inak web volá sám seba.
-- Google Tag Manager sa načíta len v produkcii.
+- Google Tag Manager sa načíta a vyhľadávače web indexujú až na doméne nierakovine.sk, skúšobná adresa má `noindex`.
+- Formuláre a `/admin` na Verceli idú na ostrý pôvodný web, odoslaný formulár je teda skutočný.
