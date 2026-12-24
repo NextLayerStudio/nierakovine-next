@@ -14,7 +14,7 @@ export function Web({ s }: { s: Stranka }) {
     <>
       <title>{s.titulok}</title>
       {s.meta.map((m, i) => <meta key={i} {...(m as object)} />)}
-      {!s.samostatna && <link rel="stylesheet" href="/css/web.css" precedence="web" />}
+      {!s.samostatna && <link rel="stylesheet" href={`/css/web.css?v=${process.env.VERZIA_CSS}`} precedence="web" />}
       {s.link.map(({ crossorigin, ...l }, i) => (
         <link key={i} {...(l as object)} {...(crossorigin && { crossOrigin: 'anonymous' as const })} {...(l.rel === 'stylesheet' && { precedence: 'web' })} />
       ))}
