@@ -20,8 +20,8 @@ export function DvePercenta() {
   return (
     <>
       <Uvod />
-      <Tlaciva />
       <Preco />
+      <Tlaciva />
       <Postup />
       <Vypocet />
       <Poradne />
@@ -47,7 +47,7 @@ function Uvod() {
         </div>
         <Listok />
       </div>
-      <Trhlina tvar="uvod" farba="biela" className="-mb-[3px]" />
+      <Trhlina tvar="uvod" farba="fialova" className="-mb-[3px]" />
     </header>
   )
 }
@@ -92,9 +92,8 @@ function Listok() {
 function Preco() {
   const riadok = 'border-b border-white/25 py-4 text-[#eadcef]'
   return (
-    <section className="bg-tmava text-white">
-      <Trhlina tvar="zaver" farba="fialovaZBielej" className="-mb-[3px]" />
-      <div className={`${SIRKA} grid gap-10 pt-10 lg:pt-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20`}>
+    <section className="flow-root bg-tmava pt-12 text-white lg:pt-16">
+      <div className={`${SIRKA} grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20`}>
         <div>
           <h2 className="leading-[1.15] text-white">Z&nbsp;každých 50&nbsp;€ dane môže 1&nbsp;€ pomôcť pacientom.</h2>
           <Ustrizok />
