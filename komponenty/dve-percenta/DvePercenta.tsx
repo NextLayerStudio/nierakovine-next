@@ -123,9 +123,10 @@ function Vypocet() {
     <section id="vypocet" aria-labelledby="dp-vypocet-h" className="scroll-mt-6 bg-bleda">
       <Trhlina tvar="vypocet" farba="ruzova" />
       <div className={`${SIRKA} pt-8 pb-10 lg:pt-12 lg:pb-14`}>
-        <h2 id="dp-vypocet-h">Koľko to bude u&nbsp;vás?</h2>
-        <p className={`${UVODNY_TEXT} mt-4`}>Prepíšte sumu a&nbsp;zakrúžkujte podiel. Zamestnanec nájde svoju daň v&nbsp;potvrdení od zamestnávateľa.</p>
-        <Kalkulacka />
+        <Kalkulacka>
+          <h2 id="dp-vypocet-h">Koľko to bude u&nbsp;vás?</h2>
+          <p className={`${UVODNY_TEXT} mt-4`}>Prepíšte sumu a&nbsp;zakrúžkujte podiel. Zamestnanec nájde svoju daň v&nbsp;potvrdení od zamestnávateľa.</p>
+        </Kalkulacka>
       </div>
       <Trhlina tvar="uvod" farba="biela" className="-mb-[3px]" />
     </section>
