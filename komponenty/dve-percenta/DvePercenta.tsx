@@ -22,10 +22,10 @@ export function DvePercenta() {
       <Uvod />
       <Preco />
       <Tlaciva />
+      <Cisla />
       <Postup />
       <Vypocet />
       <Poradne />
-      <Cisla />
       <Otazky />
       <Zaver />
     </>
