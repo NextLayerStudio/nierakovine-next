@@ -2,6 +2,7 @@ import { TRHLINY } from './trhliny'
 
 const FARBY = {
   fialova: { obal: '', vlakno: 'fill-white', papier: 'fill-tmava' },
+  fialovaZBielej: { obal: 'bg-white', vlakno: 'fill-jemna', papier: 'fill-tmava' },
   biela: { obal: '', vlakno: 'fill-jemna', papier: 'fill-white' },
   ruzova: { obal: 'bg-white', vlakno: 'fill-jemna', papier: 'fill-bleda' },
 }

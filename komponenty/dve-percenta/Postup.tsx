@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { POSTUPY, type Postup as TPostup } from './obsah'
+import { Stiahnut } from './Stiahnut'
 import { pevne } from './typografia'
 
 const VOLBA = 'rounded-[.6rem] border-2 px-[1.4rem] py-[.85rem] font-nadpis text-[1.05rem]/[1.2] font-extrabold no-underline transition-colors max-sm:text-center'
@@ -25,7 +26,12 @@ export function Postup() {
       setVybrany(id)
       sekcia.current?.scrollIntoView()
     }
-    const zmena = () => setVybrany((stary) => zAdresy() ?? stary)
+    const zmena = () => {
+      const nove = zAdresy()
+      if (!nove) return
+      setVybrany(nove)
+      sekcia.current?.scrollIntoView()
+    }
     addEventListener('hashchange', zmena)
     return () => removeEventListener('hashchange', zmena)
   }, [])
@@ -97,21 +103,23 @@ function Panel({ postup: p, vybrany }: { postup: TPostup; vybrany: boolean }) {
             <div>
               <h4>{pevne(k.nadpis)}</h4>
               <p className="mt-[.35rem] text-popis">{pevne(k.text)}</p>
+              {k.subory && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {k.subory.map((s) => <Stiahnut key={s.adresa} subor={s} napis={s.nazov} />)}
+                </div>
+              )}
             </div>
           </li>
         ))}
       </ol>
-      <div>
-        <h4>Na stiahnutie</h4>
-        <ul className="mt-[.6rem]">
-          {p.subory.map((s) => (
-            <li key={s.adresa} className="py-[.4rem] leading-[1.4]">
-              <a href={s.adresa} target="_blank" rel="noopener" className="podciarknute">{pevne(s.nazov)}</a>{' '}
-              <span className="ml-[.3rem] text-[.85rem] text-[#765d7e]">{s.adresa.split('.').pop()?.toUpperCase()}</span>
-            </li>
+      <div className="self-start rounded-[.9rem] bg-bleda p-6">
+        <h4>Dobré vedieť</h4>
+        <ul className="mt-3 grid gap-3">
+          {p.dobreVediet.map((veta) => (
+            <li key={veta} className="relative pl-5 text-base/normal text-popis before:absolute before:top-[.55em] before:left-0 before:size-2 before:rounded-full before:bg-ruzova">{pevne(veta)}</li>
           ))}
         </ul>
-        <p className="mt-[.8rem] max-w-[26rem] text-[.95rem] leading-normal text-popis">{pevne(p.poznamka)}</p>
+        <p className="mt-5"><a href="#tlaciva" className="podciarknute font-nadpis font-bold">Všetky tlačivá na jednom mieste</a></p>
       </div>
     </section>
   )
