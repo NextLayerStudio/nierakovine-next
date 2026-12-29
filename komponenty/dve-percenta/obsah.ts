@@ -18,8 +18,9 @@ export type Postup = {
   nadpis: string
   termin: string
   kroky: Krok[]
-  /** Všetky súbory pre túto skupinu, v poradí, v akom ich človek potrebuje. */
-  subory: Subor[]
+  /** Tlačivo, bez ktorého to nejde. Na stránke je zvýraznené. */
+  hlavne: Subor[]
+  dalsie: Subor[]
   poznamkaKSuborom?: string
   dobreVediet: string[]
 }
@@ -39,7 +40,7 @@ const POTVRDENIE_O_DANI: Subor = {
 }
 const VYHLASENIE: Subor = {
   nazov: 'Vyhlásenie o poukázaní 2 %',
-  ucel: 'Doplníte svoje údaje a sumu a doručíte ho na daňový úrad.',
+  ucel: 'Doplníte svoje údaje a sumu a pošlete na daňový úrad.',
   adresa: '/files/2026/2026-02-02-nierakovine-vyhlasenie-fo-2025-edit.pdf',
   predvyplnene: true,
 }
@@ -61,7 +62,7 @@ const PRIZNANIE_A: Subor = {
 }
 const PRIZNANIE_B: Subor = {
   nazov: 'Daňové priznanie typ B',
-  ucel: 'Ak podnikáte alebo máte aj iné príjmy, napríklad z prenájmu.',
+  ucel: 'Ak podnikáte alebo máte aj iné príjmy.',
   adresa: '/files/2026/2026-01-31-dpfo-b-v24-edit.pdf',
   predvyplnene: true,
 }
@@ -77,7 +78,7 @@ const PODANIE_B: Subor = {
 }
 const ZIADOST_FIRMA: Subor = {
   nazov: 'Žiadosť o príspevok 2 % z dane',
-  ucel: 'List pre vedenie firmy. Dajte ho svojmu zamestnávateľovi.',
+  ucel: 'List, ktorý môžete dať svojmu zamestnávateľovi.',
   adresa: '/files/2026/2026-01-15-ziadost-o-prispevok-2perc-z-dane.pdf',
 }
 const LETAK: Subor = { nazov: 'Leták o 2 %', ucel: 'Na nástenku alebo do e-mailu kolegom.', adresa: ORGANIZACIA.letak }
@@ -96,7 +97,8 @@ export const POSTUPY: Postup[] = [
       { nadpis: 'Vyplňte vyhlásenie', text: 'Naše údaje sú v ňom predvyplnené. Doplňte svoje, dátum zaplatenia dane z potvrdenia a sumu, ktorú nám chcete venovať. Najmenej 3 €.', subory: [VYHLASENIE, POUCENIE] },
       { nadpis: 'Vyhlásenie aj potvrdenie doručte na daňový úrad', text: 'Môžete ich podať na ktoromkoľvek daňovom úrade, osobne, poštou alebo elektronicky.' },
     ],
-    subory: [ZIADOST_ZUCTOVANIE, POTVRDENIE_O_DANI, VYHLASENIE, POUCENIE, DOBROVOLNIK],
+    hlavne: [VYHLASENIE],
+    dalsie: [ZIADOST_ZUCTOVANIE, POTVRDENIE_O_DANI, POUCENIE, DOBROVOLNIK],
     dobreVediet: [
       DOBROVOLNICI,
       'Venovať môžete aj menej ako 2 %, najmenej však 3 €.',
@@ -113,7 +115,8 @@ export const POSTUPY: Postup[] = [
       { nadpis: 'Skontrolujte naše IČO a názov a doplňte sumu', text: 'Najviac 2 % z dane, najmenej 3 €. Ak vypĺňate vlastné tlačivo, IČO zarovnajte vpravo.' },
       { nadpis: 'Podajte priznanie a zaplaťte daň', text: 'Celú daň platíte daňovému úradu. Náš podiel nám pošle on.' },
     ],
-    subory: [PRIZNANIE_A, PODANIE_A, PRIZNANIE_B, PODANIE_B, DOBROVOLNIK],
+    hlavne: [PRIZNANIE_A, PRIZNANIE_B],
+    dalsie: [PODANIE_A, PODANIE_B, DOBROVOLNIK],
     dobreVediet: [
       DOBROVOLNICI,
       'Samostatné vyhlásenie už nepodávate, všetko je v daňovom priznaní.',
@@ -131,8 +134,9 @@ export const POSTUPY: Postup[] = [
       { nadpis: 'Zaškrtnite súhlas so zaslaním údajov', text: 'Dozvieme sa tak názov vašej firmy a budeme vám môcť poďakovať. Sumu nám úrad neprezradí.' },
       { nadpis: 'Podajte priznanie a zaplaťte daň', text: 'Ak firme ostane nedoplatok dlhšie ako 15 dní po termíne, úrad nám podiel nepošle.' },
     ],
-    subory: [ZIADOST_FIRMA, LETAK],
-    poznamkaKSuborom: 'Na samotné poukázanie firma nič sťahovať nemusí. Vypĺňa sa priamo v daňovom priznaní právnickej osoby.',
+    hlavne: [ZIADOST_FIRMA],
+    dalsie: [LETAK],
+    poznamkaKSuborom: 'Podiel firma vypĺňa priamo vo svojom daňovom priznaní. Tieto súbory pomôžu, ak o ňom chcete povedať vedeniu.',
     dobreVediet: [
       'Viac prijímateľov uvediete v prílohe na konci daňového priznania.',
       'Darovacie zmluvy k priznaniu neprikladáte. Odložte si ich pre prípad kontroly.',

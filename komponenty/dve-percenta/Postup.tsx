@@ -105,7 +105,7 @@ function Panel({ postup: p, vybrany }: { postup: TPostup; vybrany: boolean }) {
               <p className="mt-[.35rem] text-popis">{pevne(k.text)}</p>
               {k.subory && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {k.subory.map((s) => <Stiahnut key={s.adresa} subor={s} napis={s.nazov} />)}
+                  {k.subory.map((s) => <Stiahnut key={s.adresa} subor={s} />)}
                 </div>
               )}
             </div>

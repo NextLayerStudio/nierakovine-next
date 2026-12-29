@@ -97,8 +97,8 @@
 /* Perforovaný okraj lístka */
 @utility perforacia-dole { mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) 50% 0 / 16px 100%; }
 @utility perforacia-hore { mask: radial-gradient(circle at 50% 0%, transparent 5px, #000 5.5px) 50% 0 / 16px 100%; }
-@utility perforacia-vpravo { mask: radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px; }
-@utility perforacia-vlavo { mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px; }
+@utility perforacia-vpravo { mask: radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px round; }
+@utility perforacia-vlavo { mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px round; }
 
 /* Ružový papier so zrnom */
 @utility papier {
