@@ -7,6 +7,9 @@ export const ORGANIZACIA = {
   email: 'office@nierakovine.sk',
   register: 'https://www.notar.sk/poberatel/?actId=6ae2f7bb71ae5a164f948b28',
   darujme: 'https://nierakovine.darujme.sk/podporte-nas-7cf50-e6b5a/',
+  facebook: 'https://www.facebook.com/nierakovine',
+  instagram: 'https://www.instagram.com/nie_rakovine/',
+  linka: '0800 800 183',
   letak: '/files/2025/2025-02-10-plagat-2-percenta.jpg',
 } as const
 
@@ -149,6 +152,27 @@ export const OTAZKY = [
   { otazka: 'Stojí ma to niečo navyše?', odpoved: 'Nie. Daň zaplatíte v rovnakej výške. Ak podiel nikomu nevenujete, ostane štátu.' },
   { otazka: 'Kedy môžem venovať 3 %?', odpoved: 'Keď ste v roku 2026 odpracovali aspoň 40 hodín ako dobrovoľník. K tlačivám priložte potvrdenie od organizácie, pre ktorú ste pracovali.' },
   { otazka: 'Môžem podporiť vás aj svojich rodičov?', odpoved: 'Áno. Podiel pre rodičov na dôchodku je samostatný, takže o náš podiel neprídeme.' },
+  { otazka: 'Môžem podiel rozdeliť medzi viac organizácií?', odpoved: 'Ako fyzická osoba nie, vyberáte si jednu. Firma môže podporiť aj viac organizácií, každú sumou najmenej 8 €.' },
+  { otazka: 'Dozviete sa, že som vám prispel?', odpoved: 'Len ak v tlačive zaškrtnete súhlas so zaslaním údajov. Úrad nám potom pošle vaše meno a adresu, sumu nie.' },
+  { otazka: 'Čo ak nestihnem termín?', odpoved: 'Po termíne nám už úrad podiel nepošle. Ak máte priznanie s riadne predĺženou lehotou, platí pre vás tá predĺžená.' },
   { otazka: 'Potrebujem číslo vášho účtu?', odpoved: 'Nie. Peniaze nám prevedie daňový úrad, do tlačív stačí IČO a názov.' },
   { otazka: 'Kedy vám peniaze prídu?', odpoved: 'Daňový úrad má na prevod približne tri mesiace od splnenia podmienok.' },
+]
+
+/** Zdroj: nierakovine.sk/kto-sme */
+export const CISLA = [
+  { cislo: '1 000+', popis: 'pacientom ročne pomôžeme v našich poradniach' },
+  { cislo: '1 250', popis: 'otázok ročne zodpovieme na bezplatnej linke' },
+  { cislo: '1 000+', popis: 'odpovedí ročne napíšu odborníci v online poradni' },
+  { cislo: '41', popis: 'miest sme navštívili s turné o prevencii' },
+]
+
+/** Zdroj: nierakovine.sk/pacientske-poradne */
+export const PORADNE = [
+  { mesto: 'Bratislava', miesto: 'Národný onkologický ústav', hodiny: 'pondelok a streda 9.00 – 12.00' },
+  { mesto: 'Trnava', miesto: 'Fakultná nemocnica, onkologická klinika', hodiny: 'streda 9.00 – 12.00' },
+  { mesto: 'Nitra', miesto: 'Fakultná nemocnica, onkologický pavilón', hodiny: 'streda 9.00 – 12.00' },
+  { mesto: 'Banská Bystrica', miesto: 'Nemocnica F. D. Roosevelta', hodiny: 'streda 9.00 – 12.00' },
+  { mesto: 'Prešov', miesto: 'Fakultná nemocnica, klinická onkológia', hodiny: 'streda 9.00 – 12.00' },
+  { mesto: 'Košice', miesto: 'Východoslovenský onkologický ústav', hodiny: 'streda 9.00 – 12.00' },
 ]

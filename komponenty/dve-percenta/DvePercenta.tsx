@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Kalkulacka } from './Kalkulacka'
 import { Kopirovat } from './Kopirovat'
-import { ORGANIZACIA, OTAZKY } from './obsah'
+import { CISLA, ORGANIZACIA, OTAZKY, PORADNE } from './obsah'
 import { Postup } from './Postup'
 import { Tlaciva } from './Tlaciva'
 import { Trhlina } from './Trhlina'
@@ -25,6 +25,7 @@ export function DvePercenta() {
       <Postup />
       <Vypocet />
       <Poradne />
+      <Cisla />
       <Otazky />
       <Zaver />
     </>
@@ -168,6 +169,41 @@ function Poradne() {
           <p className="mt-[1.1rem] text-popis"><a className={ODKAZ} href="/pacientske-poradne">Pozrite si naše poradne</a></p>
         </div>
       </div>
+      <div className={`${SIRKA} mt-16 lg:mt-24`}>
+        <h3>Kde nás nájdete</h3>
+        <ul className="mt-5 grid border-t-2 border-fialova sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+          {PORADNE.map((p) => (
+            <li key={p.mesto} className="border-b border-linka py-5">
+              <h4>{p.mesto}</h4>
+              <p className="mt-1 text-base/normal text-popis">{pevne(p.miesto)}</p>
+              <p className="text-base/normal text-popis">{p.hodiny}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6">
+          Nemáte to k&nbsp;nám blízko? Zavolajte na bezplatnú linku <a className={`${ODKAZ} whitespace-nowrap`} href={`tel:${ORGANIZACIA.linka.replaceAll(' ', '')}`}>{ORGANIZACIA.linka}</a> alebo napíšte do <a className={ODKAZ} href="/online-poradna">online poradne</a>.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function Cisla() {
+  return (
+    <section className="bg-tmava text-white">
+      <Trhlina tvar="uvod" farba="fialovaZBielej" className="-mb-[3px]" />
+      <div className={`${SIRKA} pt-10 lg:pt-12`}>
+        <h2 className="text-white">Čo spolu dokážeme</h2>
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-10 lg:grid-cols-4 lg:gap-x-10">
+          {CISLA.map(({ cislo, popis }) => (
+            <div key={popis} className="flex flex-col">
+              <dt className="order-2 mt-3 text-base/normal text-[#eadcef]">{pevne(popis)}</dt>
+              <dd className="m-0 font-nadpis text-[clamp(2.5rem,6vw,3.7rem)] leading-none font-black tracking-[-.03em] whitespace-nowrap">{cislo}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <Trhlina tvar="preco" farba="biela" className="mt-12 -mb-[3px]" />
     </section>
   )
 }
@@ -193,22 +229,47 @@ function Otazky() {
 }
 
 function Zaver() {
-  const { darujme, email, iban, letak } = ORGANIZACIA
+  const { darujme, email, facebook, iban, instagram, letak } = ORGANIZACIA
   return (
-    <section className="bg-bleda pb-16">
+    <section className="bg-bleda pb-16 lg:pb-20">
       <Trhlina tvar="zaver" farba="ruzova" />
-      <div className={`${SIRKA} grid items-center gap-8 pt-8 lg:grid-cols-[1.4fr_1fr] lg:gap-16`}>
+      <div className={`${SIRKA} grid gap-10 pt-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:pt-12`}>
         <div>
-          <h2>Povedzte o&nbsp;tom ďalej</h2>
-          <p className="mt-4">Vyveste náš leták v&nbsp;práci. A&nbsp;ak viete o&nbsp;firme, ktorú by sme mohli osloviť, napíšte nám na <a className={ODKAZ} href={`mailto:${email}`}>{email}</a>.</p>
-          <p className="mt-4">Prispieť môžete aj prevodom na účet <strong className="whitespace-nowrap">{iban}</strong>.</p>
+          <h2>Ako ešte môžete pomôcť</h2>
+          <p className={`${UVODNY_TEXT} mt-4`}>Dve percentá sú raz za rok. Pacienti nás potrebujú každý týždeň.</p>
+          <div className="mt-10 max-w-[27rem] pr-4">
+            <Foto
+              src="/media/cache/contentImage960/files/2023/2023-06-14-kto-sme-vsetci.jpg"
+              alt="Spoločná fotografia pacientskych poradcov NIE RAKOVINE"
+              popis="ďakujeme, že ste s nami!"
+              className="-rotate-2"
+            />
+          </div>
         </div>
-        <div className="flex w-full max-w-88 flex-col gap-[.9rem] lg:justify-self-end">
-          <a className={TLACIDLO_PLNE} href={letak} download>Stiahnuť leták</a>
-          <a className={TLACIDLO_OBRYS} href={darujme} target="_blank" rel="noopener">Darovať cez Darujme.sk</a>
-          <p className="rukou mt-[.2rem] mr-2 -rotate-4 text-right text-[2rem] text-fialova">ďakujeme!</p>
+        <div className="border-t-2 border-fialova">
+          <Pomoc nadpis="Darujte pravidelne" text="Aj malá suma každý mesiac nám pomáha plánovať dopredu.">
+            <a className={TLACIDLO_PLNE} href={darujme} target="_blank" rel="noopener">Darovať cez Darujme.sk</a>
+          </Pomoc>
+          <Pomoc nadpis="Pošlite dar na účet" text={<strong className="text-[1.05rem] whitespace-nowrap text-atrament">{iban}</strong>}>
+            <Kopirovat text={iban.replaceAll(' ', '')} napis="Skopírovať IBAN" />
+          </Pomoc>
+          <Pomoc nadpis="Vyveste náš leták" text="Na nástenku v práci, v čakárni alebo do e-mailu kolegom.">
+            <a className={TLACIDLO_OBRYS} href={letak} download>Stiahnuť leták</a>
+          </Pomoc>
+          <Pomoc nadpis="Poraďte nám firmu" text={<>Viete o firme, ktorá by nám mohla venovať 2&nbsp;%? Napíšte nám na <a className={ODKAZ} href={`mailto:${email}`}>{email}</a> a&nbsp;pošleme jej žiadosť.</>} />
+          <Pomoc nadpis="Povedzte o nás ďalej" text={<>Sledujte a&nbsp;zdieľajte nás na <a className={ODKAZ} href={facebook} target="_blank" rel="noopener">Facebooku</a> a&nbsp;<a className={ODKAZ} href={instagram} target="_blank" rel="noopener">Instagrame</a>.</>} />
         </div>
       </div>
     </section>
+  )
+}
+
+function Pomoc({ nadpis, text, children }: { nadpis: string; text: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="border-b border-prerus py-6">
+      <h3 className="text-[1.3rem]">{pevne(nadpis)}</h3>
+      <p className="mt-1.5 text-popis">{text}</p>
+      {children && <div className="mt-4">{children}</div>}
+    </div>
   )
 }
