@@ -22,6 +22,16 @@
   @keyframes dopad {
     from { opacity: 0; transform: translateY(-20px); }
   }
+
+  /* Ústrižok lístka: trhnutie, rozkmit a pokoj v natrhnutej polohe. */
+  --animate-natrhnutie: natrhnutie 0.65s cubic-bezier(0.3, 0, 0.3, 1) both;
+  @keyframes natrhnutie {
+    0% { translate: 0; rotate: 0deg; }
+    18% { translate: 0; rotate: -1.5deg; }
+    50% { translate: 5px; rotate: calc(var(--natrhnutie) * 1.7); }
+    75% { translate: 3px; rotate: calc(var(--natrhnutie) * 0.7); }
+    100% { translate: 3px; rotate: var(--natrhnutie); }
+  }
 }
 
 /* Premenné --pismo-* nastavuje next/font na obale .dp. */

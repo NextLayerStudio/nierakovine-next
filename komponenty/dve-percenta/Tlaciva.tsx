@@ -1,5 +1,6 @@
 import { POSTUPY, TLACIVA } from './obsah'
-import { Listok, Riadok } from './Stiahnut'
+import { Riadok } from './Stiahnut'
+import { TrhaciListok } from './TrhaciListok'
 import { pevne } from './typografia'
 
 const FARBY = ['bg-fialova', 'bg-[#a8477f]']
@@ -25,7 +26,7 @@ export function Tlaciva() {
             </div>
             <div>
               <div className="grid gap-4">
-                {p.hlavne.map((s, i) => <Listok key={s.adresa} subor={s} farba={FARBY[i]} />)}
+                {p.hlavne.map((s, i) => <TrhaciListok key={s.adresa} subor={s} farba={FARBY[i]} />)}
               </div>
               <div className="mt-4">
                 {p.dalsie.map((s) => <Riadok key={s.adresa} subor={s} />)}
