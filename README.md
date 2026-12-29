@@ -16,6 +16,7 @@ Lokálne musí bežať aj pôvodný web na http://127.0.0.1:8090 (`../nierakovin
 |---|---|
 | `obsah/` | obsah všetkých stránok, spoločná hlavička a pätička, poradňa, vyhľadávanie (generuje `npm run obsah`, needitovať ručne) |
 | `app/`, `komponenty/`, `lib/` | trasy, kostra stránky, vyhľadávanie, filtre poradne |
+| `komponenty/dve-percenta/` | vlastná stránka 2 % z dane (React, TypeScript, Tailwind); termíny, tlačivá a texty postupu sú v `obsah.ts` |
 | `public/` | pôvodné CSS, skripty, fonty a grafika |
 | `lib/povodny.ts` | čo ostáva na pôvodnom systéme: admin, formuláre, objednávky Stužky, veľké súbory |
 | `presmerovania.json` | presmerovania starých adries |

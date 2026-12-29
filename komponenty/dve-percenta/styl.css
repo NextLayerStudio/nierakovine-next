@@ -1,0 +1,110 @@
+/* Tailwind len pre stránku 2 % z dane. Triedy platia iba vnútri .dp, takže sa nebijú s pôvodným web.css
+   ani s hlavičkou a pätičkou. Preflight sa zámerne nenačítava, resetoval by celý web. */
+@import "tailwindcss/theme.css" layer(theme);
+@source "./*.tsx";
+
+@theme static {
+  --breakpoint-sm: 35.0625rem; /* 561px */
+  --breakpoint-lg: 56.25rem; /* 900px */
+
+  --color-fialova: #6f2380;
+  --color-tmava: #521862;
+  --color-atrament: #3e1748;
+  --color-popis: #5d3a66;
+  --color-ruzova: #ca6aa3;
+  --color-bleda: #fcebf4;
+  --color-jemna: #f0c3dc;
+  --color-linka: #e6d9ea;
+  --color-prerus: #cdb4d4;
+  --color-pole: #b79bc0;
+
+  --animate-dopad: dopad 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+  @keyframes dopad {
+    from { opacity: 0; transform: translateY(-20px); }
+  }
+}
+
+/* Premenné --pismo-* nastavuje next/font na obale .dp. */
+@theme inline {
+  --font-telo: var(--pismo-telo), "Helvetica Neue", Arial, sans-serif;
+  --font-nadpis: var(--pismo-nadpis), "Helvetica Neue", Arial, sans-serif;
+  --font-ruka: var(--pismo-ruka), "Segoe Print", cursive;
+}
+
+/* Základ namiesto preflightu, prebíja aj pravidlá pôvodného webu pre h1, p, ul… */
+.dp {
+  overflow: hidden;
+  background: #fff;
+  color: var(--color-atrament);
+  font: 400 1.0625rem/1.65 var(--pismo-telo), "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  *, ::before, ::after { box-sizing: border-box; border: 0 solid; }
+  h1, h2, h3, h4, p, ul, ol, li, figure, fieldset, legend, form { margin: 0; padding: 0; }
+  ul, ol, li, summary { list-style: none; }
+  h1, h2, h3, h4 {
+    color: var(--color-fialova);
+    font-family: var(--pismo-nadpis), "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    text-shadow: none;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); font-weight: 900; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.15rem; line-height: 1.25; letter-spacing: 0; }
+  strong { font-family: var(--pismo-nadpis), "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
+  a { color: var(--color-fialova); }
+  :focus-visible { outline: 3px solid var(--color-ruzova); outline-offset: 3px; }
+
+  @tailwind utilities source(none);
+}
+
+/* Písané rukou */
+@utility rukou {
+  font-family: var(--pismo-ruka), "Segoe Print", cursive;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Podčiarknutie odkazu ružovou */
+@utility podciarknute {
+  text-decoration: underline 2px var(--color-ruzova);
+  text-underline-offset: 4px;
+}
+
+/* Krúžok perom okolo slova */
+@utility zakruzkovane {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.2em;
+  white-space: nowrap;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.06em -0.06em -0.04em;
+    border: 0.065em solid var(--color-ruzova);
+    border-radius: 50% 45% 55% 48% / 55% 50% 48% 52%;
+    transform: rotate(-4deg);
+    pointer-events: none;
+  }
+}
+
+/* Perforovaný okraj lístka */
+@utility perforacia-dole { mask: radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) 50% 0 / 16px 100%; }
+@utility perforacia-hore { mask: radial-gradient(circle at 50% 0%, transparent 5px, #000 5.5px) 50% 0 / 16px 100%; }
+@utility perforacia-vpravo { mask: radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px; }
+@utility perforacia-vlavo { mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) 0 0 / 100% 16px; }
+
+/* Ružový papier so zrnom */
+@utility papier {
+  background-color: var(--color-bleda);
+  background-image:
+    radial-gradient(circle at 92% 12%, rgba(255, 255, 255, 0.85) 0, transparent 40%),
+    radial-gradient(circle at 0 100%, rgba(202, 106, 163, 0.22) 0, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}

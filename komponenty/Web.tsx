@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Stranka } from '@/lib/obsah'
 import { Hlavicka } from './Hlavicka'
 import { Paticka } from './Paticka'
@@ -6,8 +7,9 @@ import { Skripty } from './Skripty'
 // Google Tag Manager len v ostrej prevádzke, aby localhost a náhľady nekazili štatistiky.
 const MERANIE = process.env.VERCEL_ENV === 'production' && /(^|\.)nierakovine\.sk$/.test(process.env.VERCEL_PROJECT_PRODUCTION_URL || '')
 
-/** Celá stránka v poradí pôvodného webu. Meta značky, titulok a štýly presunie React do <head>. */
-export function Web({ s }: { s: Stranka }) {
+/** Celá stránka v poradí pôvodného webu. Meta značky, titulok a štýly presunie React do <head>.
+ *  `children` nahradia prevzaté telo stránky vlastnými komponentmi. */
+export function Web({ s, children }: { s: Stranka; children?: ReactNode }) {
   const { class: trieda, ...mainAtr } = s.mainAtr
   const formular = /<form[^>]*method="post"/i.test(s.main)
   return (
@@ -24,7 +26,9 @@ export function Web({ s }: { s: Stranka }) {
       {s.samostatna
         ? <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: s.pred }} />
         : <><Hlavicka lang={s.lang} /><div className="container" dangerouslySetInnerHTML={{ __html: s.pred.replace(/^<div class="container">|<\/div>$/g, '') }} /></>}
-      <main {...(mainAtr as object)} className={trieda as string} dangerouslySetInnerHTML={{ __html: s.main }} />
+      {children
+        ? <main {...(mainAtr as object)} className={trieda as string}>{children}</main>
+        : <main {...(mainAtr as object)} className={trieda as string} dangerouslySetInnerHTML={{ __html: s.main }} />}
       {s.samostatna
         ? <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: s.zaPatickou }} />
         : <Paticka lang={s.lang} />}
