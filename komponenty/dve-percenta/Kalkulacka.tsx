@@ -1,52 +1,80 @@
 'use client'
 
 import { useState } from 'react'
+import { pevne } from './typografia'
 
-const PODIELY = [1, 2, 3] as const
+const PODIELY = [
+  { podiel: 1, kto: '1 % venujú firmy, ktoré nedarovali aspoň 0,5 % z dane na verejnoprospešný účel.', najmenej: 8 },
+  { podiel: 2, kto: '2 % venujú zamestnanci, ľudia s vlastným priznaním a firmy, ktoré darovali aspoň 0,5 % z dane.', najmenej: 3 },
+  { podiel: 3, kto: '3 % venujú dobrovoľníci, ktorí v roku 2026 odpracovali aspoň 40 hodín.', najmenej: 3 },
+]
 
 function vypocet(dan: string, podiel: number) {
   const suma = Number(dan.replace(/[\s€]/g, '').replace(',', '.'))
-  if (!dan.trim() || !Number.isFinite(suma) || suma < 0) return 'Zadajte sumu'
-  return `${(Math.round(suma * podiel) / 100).toLocaleString('sk-SK', { minimumFractionDigits: 2 })}\u00a0€`
+  return dan.trim() && Number.isFinite(suma) && suma >= 0 ? Math.round(suma * podiel) / 100 : null
 }
 
+/** Veta na doplnenie: daň a podiel vľavo, výsledok na prilepenom papieriku vpravo. */
 export function Kalkulacka() {
   const [dan, setDan] = useState('1200')
-  const [podiel, setPodiel] = useState<number>(2)
+  const [vybrany, setVybrany] = useState(PODIELY[1])
+  const suma = vypocet(dan, vybrany.podiel)
+  const vysledok = suma === null ? 'Zadajte sumu' : `${suma.toLocaleString('sk-SK', { minimumFractionDigits: 2 })}\u00a0€`
+  const malo = suma !== null && suma < vybrany.najmenej
 
   return (
-    <form onSubmit={(e) => e.preventDefault()} className="rounded-[.8rem] border border-linka bg-white p-7 shadow-[8px_8px_0_var(--color-jemna)]">
-      <label htmlFor="dp-dan" className="mb-[.4rem] block font-nadpis text-base/[1.3] font-bold text-atrament">Zaplatená daň v&nbsp;eurách</label>
-      <input
-        id="dp-dan"
-        inputMode="decimal"
-        autoComplete="off"
-        value={dan}
-        onChange={(e) => setDan(e.target.value)}
-        className="m-0 h-[3.4rem] w-full rounded-lg border-[1.5px] border-pole bg-[#fcf8fd] px-4 py-0 font-nadpis text-[1.4rem] font-extrabold text-atrament"
-      />
-      <fieldset className="mt-[1.1rem] flex min-w-0 gap-2">
-        <legend className="mb-[.4rem] block font-nadpis text-base/[1.3] font-bold text-atrament">Podiel</legend>
-        {PODIELY.map((p) => (
-          <label key={p} className="relative m-0 flex-1">
+    <form onSubmit={(e) => e.preventDefault()} className="mt-10 grid items-center gap-12 lg:mt-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div className="font-nadpis text-[clamp(1.6rem,3.6vw,2.4rem)]/[1.25] font-extrabold tracking-[-.015em] text-atrament">
+        <p className="flex flex-wrap items-baseline gap-x-[.35em]">
+          <label htmlFor="dp-dan">Moja daň za rok je</label>
+          <span className="inline-flex max-w-full items-baseline gap-[.15em] border-b-4 border-ruzova text-fialova focus-within:border-fialova">
             <input
-              type="radio"
-              name="dp-podiel"
-              value={p}
-              checked={podiel === p}
-              onChange={() => setPodiel(p)}
-              className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+              id="dp-dan"
+              inputMode="decimal"
+              autoComplete="off"
+              value={dan}
+              onChange={(e) => setDan(e.target.value)}
+              style={{ width: `${Math.max(dan.length, 3) + 0.2}ch` }}
+              className="m-0 h-[1.5em] max-w-[8em] min-w-0 rounded-none bg-transparent p-0 text-right font-nadpis text-[1em] font-black text-fialova tabular-nums focus-visible:outline-none"
             />
-            <span className="block rounded-lg border-[1.5px] border-pole p-[.6rem] text-center font-nadpis text-[1.05rem]/[1.3] font-bold text-fialova peer-checked:border-fialova peer-checked:bg-fialova peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ruzova">
-              {p}&nbsp;%
-            </span>
-          </label>
-        ))}
-      </fieldset>
-      <p className="mt-[1.4rem] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-dashed border-prerus pt-[1.1rem]">
-        <span>Pacientom pomôžete sumou</span>
-        <output htmlFor="dp-dan" className="font-ruka text-[3.2rem]/none font-bold text-fialova">{vypocet(dan, podiel)}</output>
-      </p>
+            €
+          </span>
+        </p>
+        <div role="radiogroup" aria-labelledby="dp-podiel-h" className="mt-7 flex flex-wrap items-center gap-x-[.45em] gap-y-2">
+          <span id="dp-podiel-h">a&nbsp;venujem z&nbsp;nej</span>
+          <span className="inline-flex gap-[.3em]">
+            {PODIELY.map((p) => (
+              <label key={p.podiel} className="relative m-0 inline-block">
+                <input
+                  type="radio"
+                  name="dp-podiel"
+                  value={p.podiel}
+                  checked={vybrany === p}
+                  onChange={() => setVybrany(p)}
+                  className="peer absolute inset-0 z-1 m-0 size-full cursor-pointer opacity-0"
+                />
+                <span className={`inline-block rounded-md px-[.25em] py-[.1em] whitespace-nowrap peer-focus-visible:outline-3 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-ruzova ${vybrany === p ? 'zakruzkovane font-black text-fialova' : 'text-[#8a6a94] peer-hover:text-fialova'}`}>
+                  {p.podiel}&nbsp;%
+                </span>
+              </label>
+            ))}
+          </span>
+        </div>
+        <p className="mt-7 max-w-[32rem] font-telo text-[1.0625rem]/[1.6] font-normal tracking-normal text-popis lg:min-h-[3.2em]">{pevne(vybrany.kto)}</p>
+      </div>
+      <div className="relative mx-auto w-full max-w-[27rem] rotate-2 bg-white px-6 pt-10 pb-9 text-center shadow-[0_18px_32px_-18px_rgba(62,23,72,.55),0_0_0_1px_rgba(62,23,72,.06)] lg:max-w-none">
+        <span aria-hidden="true" className="absolute -top-[.8rem] left-1/2 -ml-11 h-[1.6rem] w-22 -rotate-3 bg-jemna/78 shadow-[0_1px_2px_rgba(62,23,72,.1)]" />
+        <p className="font-nadpis text-[1.15rem] font-bold text-atrament">Pacientom tak pomôžem sumou</p>
+        <output
+          htmlFor="dp-dan"
+          className={`mt-3 block font-ruka leading-none font-bold whitespace-nowrap text-fialova ${vysledok.length > 11 ? 'text-[clamp(2.4rem,9vw,3.4rem)]' : 'text-[clamp(3.6rem,15vw,5.6rem)]'}`}
+        >
+          {vysledok}
+        </output>
+        <p className="mt-4 text-base/normal text-popis">
+          {malo ? pevne(`Úrad pošle najmenej ${vybrany.najmenej} €, menšia suma sa poukázať nedá.`) : 'Vás to nestojí nič navyše.'}
+        </p>
+      </div>
     </form>
   )
 }

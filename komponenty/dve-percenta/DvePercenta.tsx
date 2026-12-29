@@ -120,15 +120,14 @@ function Preco() {
 
 function Vypocet() {
   return (
-    <section id="vypocet" aria-labelledby="dp-vypocet-h" className="scroll-mt-6 bg-bleda pb-18 lg:pb-24">
+    <section id="vypocet" aria-labelledby="dp-vypocet-h" className="scroll-mt-6 bg-bleda">
       <Trhlina tvar="vypocet" farba="ruzova" />
-      <div className={`${SIRKA} grid items-center gap-8 pt-10 lg:grid-cols-2 lg:gap-16`}>
-        <div>
-          <h2 id="dp-vypocet-h">Koľko to bude u&nbsp;vás?</h2>
-          <p className={`${UVODNY_TEXT} mt-4`}>Zadajte daň, ktorú ste za rok zaplatili. Zamestnanec ju nájde v&nbsp;potvrdení od zamestnávateľa.</p>
-        </div>
+      <div className={`${SIRKA} pt-8 pb-10 lg:pt-12 lg:pb-14`}>
+        <h2 id="dp-vypocet-h">Koľko to bude u&nbsp;vás?</h2>
+        <p className={`${UVODNY_TEXT} mt-4`}>Prepíšte sumu a&nbsp;zakrúžkujte podiel. Zamestnanec nájde svoju daň v&nbsp;potvrdení od zamestnávateľa.</p>
         <Kalkulacka />
       </div>
+      <Trhlina tvar="uvod" farba="biela" className="-mb-[3px]" />
     </section>
   )
 }
